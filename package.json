@@ -1,0 +1,16 @@
+{
+  "name": "edge-log-investigator",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Chat app that finds the likely cause of a failure in Linux and Kubernetes logs, built on Cloudflare Workers AI, Workflows and Durable Objects",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "test": "node --test test/*.test.js",
+    "dev:mock": "wrangler dev -c wrangler.mock.jsonc -c test/mock-ai/wrangler.jsonc",
+    "test:e2e": "node test/e2e.mjs"
+  },
+  "devDependencies": { "wrangler": "^4.177.0" },
+  "license": "MIT"
+}

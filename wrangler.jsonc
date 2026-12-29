@@ -1,0 +1,16 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "edge-log-investigator",
+  "main": "src/index.js",
+  "compatibility_date": "2026-08-01",
+  "assets": { "directory": "./public" },
+  "ai": { "binding": "AI" },
+  "durable_objects": {
+    "bindings": [{ "name": "SESSIONS", "class_name": "ChatSession" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["ChatSession"] }],
+  "workflows": [
+    { "name": "log-investigation", "binding": "INVESTIGATION", "class_name": "InvestigationWorkflow" }
+  ],
+  "observability": { "enabled": true }
+}
